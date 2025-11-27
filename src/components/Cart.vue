@@ -1,6 +1,11 @@
 <template>
   <div class="drawer-cart">
+
+    <!-- Новая кнопка -->
+    <button class="switch-btn" @click="props.openHistory">Перейти в історію</button>
+
     <h2>Корзина</h2>
+
     <ul class="items" v-if="cart.items.length">
       <li v-for="it in cart.items" :key="it.id" class="item">
         <div class="info">
@@ -12,6 +17,7 @@
         </div>
       </li>
     </ul>
+
     <div v-else class="none">Корзина порожня</div>
 
     <div class="checkout" v-if="cart.items.length">
@@ -25,6 +31,10 @@
 import { computed } from 'vue'
 import { useCart } from '@/stores/cart'
 import { useHistory } from '@/stores/history'
+
+const props = defineProps({
+  openHistory: Function
+})
 
 const cart = useCart()
 const history = useHistory()
@@ -45,6 +55,16 @@ function checkout() {
 </script>
 
 <style>
+.switch-btn {
+  align-self: flex-end;
+  margin-bottom: 8px;
+  background: #eee;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
 .drawer-cart { display:flex; flex-direction:column; height:100%; }
 .items { flex:1; overflow-y:auto; }
 .checkout { border-top:1px solid #eee; padding:12px; background:#fff; flex-shrink:0; }

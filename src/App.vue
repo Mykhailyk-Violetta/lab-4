@@ -4,11 +4,11 @@
   <router-view />
 
   <Drawer ref="cartDrawer">
-    <Cart />
+    <Cart :openHistory="() => historyDrawer.value.open()" />
   </Drawer>
 
   <Drawer ref="historyDrawer">
-    <HistoryContent />
+    <HistoryContent :openCart="() => cartDrawer.value.open()" />
   </Drawer>
 </template>
 

@@ -1,5 +1,9 @@
 <template>
   <div class="drawer-history">
+
+    <!-- Новая кнопка -->
+    <button class="switch-btn" @click="props.openCart">До корзини</button>
+
     <h2>Історія покупок</h2>
     <div v-if="history.orders.length === 0" class="none">Немає покупок</div>
     <ul v-else class="orders">
@@ -21,13 +25,29 @@
 
 <script setup>
 import { useHistory } from '@/stores/history'
+
+const props = defineProps({
+  openCart: Function
+})
+
 const history = useHistory()
+
 function formatDate(d) {
   return new Date(d).toLocaleString()
 }
 </script>
 
 <style>
+.switch-btn {
+  align-self: flex-end;
+  margin-bottom: 8px;
+  background: #eee;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
 .none { color:#666; padding:16px; }
 .orders { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
 .order { border:1px solid #eee; padding:12px; border-radius:8px; background:#fafafa; }
